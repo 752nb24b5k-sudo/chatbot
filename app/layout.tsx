@@ -3,6 +3,7 @@ import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 
 import './globals.css';
 import { DeployButton } from '@/components/deploy-button';
@@ -110,6 +111,7 @@ export default function RootLayout({
         </div>
         <Toaster position="top-center" />
         {children}
+        <Analytics />
       </body>
     </html>
   );
