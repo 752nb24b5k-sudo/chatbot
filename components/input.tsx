@@ -1,7 +1,5 @@
 "use client";
 
-import { toast } from "sonner";
-
 interface InputProps {
   input: string;
   setInput: (value: string) => void;
@@ -11,37 +9,18 @@ interface InputProps {
   onSubmit: () => void;
 }
 
-export function Input({
-  input,
-  setInput,
-  isGeneratingResponse,
-  onSubmit,
-}: InputProps) {
-
+export function Input({ input, setInput, isGeneratingResponse, onSubmit }: InputProps) {
   return (
     <textarea
-      className="mb-12 w-full bg-transparent outline-none resize-none min-h-12 placeholder:text-zinc-400"
-      placeholder="Send a message"
+      aria-label="Message"
+      placeholder="Ask anything, or describe what you want to build..."
       value={input}
-      autoFocus
-      onChange={(event) => {
-        setInput(event.currentTarget.value);
-      }}
+      rows={2}
+      onChange={(event) => setInput(event.currentTarget.value)}
       onKeyDown={(event) => {
         if (event.key === "Enter" && !event.shiftKey) {
           event.preventDefault();
-
-          if (input === "") {
-            return;
-          }
-
-          if (isGeneratingResponse) {
-            toast.error("Please wait for the model to finish its response!");
-
-            return;
-          }
-
-          onSubmit();
+          if (input.trim() && !isGeneratingResponse) onSubmit();
         }
       }}
     />
