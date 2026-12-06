@@ -1,0 +1,105 @@
+name: Chatbot Preview Worker deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_cloudflare_workers_free_tier:
+        description: "Confirm this Cloudflare account is on Workers Free and no paid usage is authorized"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chatbot-preview-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy-preview:
+    if: github.ref == 'refs/heads/staging/v0-sdk-integration' && inputs.confirm_cloudflare_workers_free_tier == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: staging/v0-sdk-integration
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Activate pinned pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.4.0 --activate
+          pnpm --version
+
+      - name: Validate deployment secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          V0_API_KEY: ${{ secrets.V0_API_KEY }}
+          V0_PROXY_TOKEN: ${{ secrets.V0_PROXY_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID V0_API_KEY V0_PROXY_TOKEN; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required GitHub Actions secret $name is missing."
+              exit 1
+            fi
+          done
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build OpenNext Worker
+        run: pnpm run build:worker
+
+      - name: Wrangler deploy dry-run
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy --dry-run --config wrangler.jsonc
+
+      - name: Upload v0 API secrets to staging Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          V0_API_KEY: ${{ secrets.V0_API_KEY }}
+          V0_PROXY_TOKEN: ${{ secrets.V0_PROXY_TOKEN }}
+        shell: bash
+        run: |
+          set +x
+          printf '%s' "$V0_API_KEY" | pnpm exec wrangler secret put V0_API_KEY --config wrangler.jsonc
+          printf '%s' "$V0_PROXY_TOKEN" | pnpm exec wrangler secret put V0_PROXY_TOKEN --config wrangler.jsonc
+
+      - name: Deploy staging Worker only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy --config wrangler.jsonc
+
+      - name: Smoke-test deployed UI and API
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://chatbot-staging-preview.huynhthuongg2505-f9b.workers.dev"
+
+          ui_status="$(curl --silent --show-error --output /tmp/chatbot-home.html --write-out '%{http_code}' "$base/")"
+          test "$ui_status" = "200"
+          grep -Eqi '<html|<!doctype html' /tmp/chatbot-home.html
+
+          unauthorized_status="$(curl --silent --output /tmp/chatbot-api-unauthorized.json --write-out '%{http_code}'             -X POST "$base/api/v0/chats" -H 'Content-Type: application/json' -d '{"message":"preview smoke"}')"
+          test "$unauthorized_status" = "401"
+
+          invalid_status="$(curl --silent --output /tmp/chatbot-api-invalid.json --write-out '%{http_code}'             -X POST "$base/api/v0/chats" -H 'Authorization: Bearer invalid-smoke-token'             -H 'Content-Type: application/json' -d '{}')"
+          test "$invalid_status" = "401"
+
+          echo "Preview UI returned HTTP $ui_status."
+          echo "Unauthenticated v0 API returned HTTP $unauthorized_status."
+          echo "Invalid-token v0 API returned HTTP $invalid_status."
