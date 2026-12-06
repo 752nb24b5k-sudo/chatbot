@@ -1,0 +1,58 @@
+name: Chatbot OpenNext Worker validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chatbot-opennext-validation-staging
+  cancel-in-progress: true
+
+jobs:
+  open-next-worker:
+    if: github.ref == 'refs/heads/staging/v0-sdk-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout staging source
+        uses: actions/checkout@v4
+        with:
+          ref: staging/v0-sdk-integration
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Activate pinned pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.4.0 --activate
+          pnpm --version
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
+      - name: Build Next.js and adapt for Cloudflare Workers
+        run: pnpm run build:worker
+
+      - name: Bundle Worker without deploying and enforce Free size limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm exec wrangler deploy --dry-run --outdir=worker-bundle 2>&1 | tee /tmp/wrangler-dry-run.log
+          gzip_kib=$(sed -nE 's/.*gzip: ([0-9.]+) KiB.*/\1/p' /tmp/wrangler-dry-run.log | tail -n 1)
+          if [ -z "$gzip_kib" ]; then
+            echo "Could not read Wrangler's compressed bundle size; refusing to mark Free-tier validation successful."
+            exit 1
+          fi
+          echo "Worker compressed bundle: ${gzip_kib} KiB; Free limit: strictly below 3072 KiB."
+          awk -v size="$gzip_kib" 'BEGIN { if (size >= 3072) exit 1 }' || {
+            echo "Worker exceeds the conservative 3 MiB Free-plan gate."
+            exit 1
+          }
