@@ -41,3 +41,31 @@ jobs:
 
       - name: Build chatbot
         run: pnpm build
+
+      - name: Smoke-test v0 proxy authentication and validation
+        env:
+          V0_PROXY_TOKEN: ci-smoke-token
+        run: |
+          pnpm start > /tmp/chatbot-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+
+          for attempt in $(seq 1 30); do
+            status=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:3000/api/v0/chats || true)
+            if [ "$status" != "000" ]; then break; fi
+            sleep 2
+          done
+
+          unauthorized=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:3000/api/v0/chats -H 'Content-Type: application/json' -d '{"message":"smoke"}')
+          test "$unauthorized" = "401"
+
+          invalid_create=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:3000/api/v0/chats -H 'Authorization: Bearer ci-smoke-token' -H 'Content-Type: application/json' -d '{}')
+          test "$invalid_create" = "400"
+
+          invalid_stream=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:3000/api/v0/chats/smoke/messages -H 'Authorization: Bearer ci-smoke-token' -H 'Content-Type: application/json' -d '{}')
+          test "$invalid_stream" = "400"
+
+          unauthorized_resume=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:3000/api/v0/chats/smoke/resume)
+          test "$unauthorized_resume" = "401"
+
+          echo "v0 proxy auth and request validation smoke tests passed"
