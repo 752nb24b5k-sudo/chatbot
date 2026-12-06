@@ -66,6 +66,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm exec wrangler deploy --dry-run --config wrangler.jsonc
 
+      - name: Create or update staging Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy --config wrangler.jsonc
+
       - name: Upload v0 API secrets to staging Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -78,13 +84,15 @@ jobs:
           printf '%s' "$V0_API_KEY" | pnpm exec wrangler secret put V0_API_KEY --config wrangler.jsonc
           printf '%s' "$V0_PROXY_TOKEN" | pnpm exec wrangler secret put V0_PROXY_TOKEN --config wrangler.jsonc
 
-      - name: Deploy staging Worker only
+      - name: Redeploy with v0 API secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm exec wrangler deploy --config wrangler.jsonc
 
       - name: Smoke-test deployed UI and API
+        env:
+          V0_PROXY_TOKEN: ${{ secrets.V0_PROXY_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -97,9 +105,9 @@ jobs:
           unauthorized_status="$(curl --silent --output /tmp/chatbot-api-unauthorized.json --write-out '%{http_code}'             -X POST "$base/api/v0/chats" -H 'Content-Type: application/json' -d '{"message":"preview smoke"}')"
           test "$unauthorized_status" = "401"
 
-          invalid_status="$(curl --silent --output /tmp/chatbot-api-invalid.json --write-out '%{http_code}'             -X POST "$base/api/v0/chats" -H 'Authorization: Bearer invalid-smoke-token'             -H 'Content-Type: application/json' -d '{}')"
-          test "$invalid_status" = "401"
+          invalid_status="$(curl --silent --output /tmp/chatbot-api-invalid.json --write-out '%{http_code}'             -X POST "$base/api/v0/chats" -H "Authorization: Bearer $V0_PROXY_TOKEN" -H 'Content-Type: application/json' -d '{}')"
+          test "$invalid_status" = "400"
 
           echo "Preview UI returned HTTP $ui_status."
           echo "Unauthenticated v0 API returned HTTP $unauthorized_status."
-          echo "Invalid-token v0 API returned HTTP $invalid_status."
+          echo "Authenticated invalid-payload v0 API returned HTTP $invalid_status."
