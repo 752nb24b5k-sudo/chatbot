@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+ # OpenNext build output
+/.open-next/
+
 # next.js
 /.next/
 /out/
