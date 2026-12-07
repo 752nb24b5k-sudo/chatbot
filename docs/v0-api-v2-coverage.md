@@ -1,7 +1,7 @@
 # v0 Platform API v2 — integration coverage
 
 **Target branch:** `staging/v0-sdk-integration`  
-**Audited commit:** `fbe285a04fdf5712d608b1a405b861cf440e6eba`  
+**Implementation commit:** `3cef2fd4ee51ca8ddd5c07f2b518b61ae5124f70`  
 **Contract source:** [v0 SDK OpenAPI 2.0.0](https://github.com/vercel/v0-sdk/blob/main/packages/v0-sdk/openapi.json)  
 **API base:** `https://api.v0.dev/v2`  
 **Status:** inventory and migration plan only; no claim of full integration.
@@ -11,12 +11,13 @@
 ## Current repository state
 
 - The application currently depends on AI SDK `5.0.0-beta.25`, `@ai-sdk/react` `2.0.0-beta.25`, Zod 3, Next.js 15.5.29 and React 19.
-- `lib/v0.server.ts` is a handwritten fetch wrapper for `https://api.v0.dev/v2`; it is not using the official `v0` SDK package.
-- Existing server routes cover three v2 operations at the transport level:
-  - `POST /chats` — create a chat.
-  - `POST /chats/{chatId}/messages/stream` — stream a message.
-  - `POST /chats/{chatId}/resume` — resume a chat stream.
-- The browser workspace currently uses `@ai-sdk/react` and the app's `/api/chat` route. It does not yet call the v0 proxy routes. Preview and generated-file browsing are explicitly marked as not connected.
+- `lib/v0.server.ts` now uses the official `v0@4.0.3` SDK with explicit server-side `V0_API_KEY` authentication.
+- SDK-backed routes now cover chat creation, streaming messages, stream resume, and chat source files:
+  - `POST /api/v0/chats` — create a chat.
+  - `POST /api/v0/chats/{chatId}/messages` — stream a message through `messages.sendStream`.
+  - `POST /api/v0/chats/{chatId}/resume` — resume through `chats.resume`.
+  - `GET/PATCH /api/v0/chats/{chatId}/files` — read and update source files.
+- The browser workspace still uses `@ai-sdk/react` and the app's `/api/chat` route. It does not yet call the v0 proxy routes. Generated-file API routes exist, but UI wiring is blocked until an application-user session and chat-ownership authorization model exists; exposing the shared proxy token in browser code is not acceptable. Preview proxy/UI integration is also pending an isolated preview-only origin and per-user authorization.
 - The proxy currently uses a shared `V0_PROXY_TOKEN`. This authenticates a caller to the proxy, but is not a per-user authorization or chat-ownership model. Do not treat chat metadata as an access-control boundary.
 
 ## OpenAPI operation inventory
@@ -141,13 +142,13 @@ The checked-in upstream OpenAPI document reports 63 operations across 9 tags. Th
 
 ## SDK integration plan
 
-1. Keep all v0 API credentials server-side. Use the official `v0` SDK package from `vercel/v0-sdk`; never import the authenticated client into a browser bundle.
-2. First add the SDK only after dependency installation can regenerate and validate `pnpm-lock.yaml`. Do not hand-edit lockfile entries.
-3. Replace the handwritten transport incrementally with typed SDK calls while preserving the app-owned proxy boundary and request validation.
-4. Add typed server handlers by resource group. Start with chats/messages, then files/preview, followed by MCP servers/hooks, design systems/security checks, settings/usage/credit limits.
-5. Add response schemas and contract tests for request validation, pagination, error status mapping, SSE snapshots/deltas/final events, cancellation/resume, and chat ownership.
-6. Connect the UI to the app-owned v0 routes only after authentication/authorization is defined. Preview must use the server-side preview-token proxy flow; never expose the v0 API key or preview token to the browser.
-7. Keep deployment actions disabled in the UI and API integration tests unless separately approved; v2 chat deployment triggers a Vercel deployment.
+1. Keep all v0 API credentials server-side. The official `v0@4.0.3` SDK is now pinned in `package.json`; the OpenNext validation workflow regenerates `pnpm-lock.yaml` on staging and commits it only after successful build/size checks.
+2. The handwritten chat transport has been replaced by typed SDK calls for create, stream, resume, and files while preserving the app-owned proxy boundary and bearer-token validation.
+3. Remaining OpenAPI v2 resource handlers are not yet implemented; this commit is the SDK core and Chat/Files foundation, not full 63-operation coverage.
+4. UI wiring requires app-user sessions and per-chat ownership checks. The shared proxy token must never be shipped to the browser.
+5. Preview integration requires an isolated preview-only origin on a different registrable domain, a safe browser session on that origin, and trusted-host configuration. Do not iframe generated code from the main app origin.
+6. Add response schemas and contract tests for pagination, error mapping, SSE snapshots/deltas/final events, cancellation/resume, and chat ownership.
+7. Keep deploy and Vercel-project creation operations unavailable. No deployment action is exposed by this implementation.
 
 ## Verification status at audit time
 
