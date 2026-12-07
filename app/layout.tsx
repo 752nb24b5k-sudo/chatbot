@@ -5,8 +5,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Chatbot — AI Workspace",
-  description: "A focused AI chat workspace for reasoning, coding, and building.",
+  title: "OKK — AI Build Workspace",
+  applicationName: "OKK",
+  description: "Think, design and build with OKK AI.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

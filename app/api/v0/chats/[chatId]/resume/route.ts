@@ -12,14 +12,11 @@ export async function POST(request: Request, context: RouteContext) {
   const { chatId } = await context.params;
 
   try {
-    const upstream = await resumeV0Chat(chatId, request.signal);
-
-    if (upstream.status === 204) return new Response(null, { status: 204 });
-
+    const upstream = await resumeV0Chat(chatId);
     return new Response(upstream.body, {
       status: upstream.status,
       headers: {
-        "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream",
+        "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream; charset=utf-8",
         "Cache-Control": "no-cache, no-transform",
         "X-Accel-Buffering": "no",
       },
