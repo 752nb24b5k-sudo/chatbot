@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { useChat } from "@ai-sdk/react";
 import {
@@ -78,9 +79,9 @@ export function Chat() {
   return (
     <div className="okk-app">
       <header className="okk-header">
-        <a className="okk-brand" href="/" aria-label="OKK home" onClick={(event) => { event.preventDefault(); startNewChat(); }}>
+        <Link className="okk-brand" href="/" aria-label="OKK home" onClick={(event) => { event.preventDefault(); startNewChat(); }}>
           <span className="okk-mark" aria-hidden="true"><span>O</span><i>K</i><b>K</b></span>
-        </a>
+        </Link>
         <div className="okk-header-right">
           {hasConversation && <span className="okk-session-label"><span className="okk-live-dot" /> OKK WORKSPACE</span>}
           <button className="okk-menu-trigger" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
