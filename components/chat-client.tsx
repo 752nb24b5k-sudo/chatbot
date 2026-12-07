@@ -79,7 +79,7 @@ export function Chat() {
             <section className="welcome">
               <div className="welcome-kicker"><span className="welcome-kicker-line" /> YOUR AI BUILD SPACE</div>
               <h1 className="welcome-title">What are we<br /><span>building today?</span></h1>
-              <p className="welcome-copy">Describe an idea, ask a question, or bring a bug. We'll work through it together.</p>
+              <p className="welcome-copy">Describe an idea, ask a question, or bring a bug. We&apos;ll work through it together.</p>
               <div className="prompt-grid">
                 {suggestions.map((item, index) => (
                   <button key={item.title} type="button" className="prompt-card" onClick={() => submit(item.prompt)}>
