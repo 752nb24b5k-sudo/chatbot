@@ -777,3 +777,22 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 @media (max-width: 360px) {
   .okk-quick-actions > .okk-chip { font-size: 11px; gap: 6px; }
 }
+
+
+/* Restore the supplied OKK wordmark as the single, prominent header logo. */
+.okk-brand-lockup { display: inline-flex; align-items: center; gap: 0; }
+.okk-app-icon { display: none !important; }
+.okk-wordmark {
+  display: block;
+  width: 148px;
+  height: 58px;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 1px 7px rgba(255,255,255,.10));
+}
+@media (max-width: 760px) {
+  .okk-wordmark { width: 132px; height: 52px; }
+}
+@media (max-width: 360px) {
+  .okk-wordmark { width: 120px; height: 48px; }
+}
