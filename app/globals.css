@@ -669,3 +669,54 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
   .okk-chip { gap: 7px; padding-inline: 5px; font-size: 11px; }
   .okk-chip svg { width: 20px; height: 20px; }
 }
+
+
+/* Full-width tool rows: match the prompt composer edges exactly. */
+.okk-hero > .okk-prompt-box,
+.okk-hero > .okk-quick-actions {
+  width: 100%;
+  max-width: none;
+}
+.okk-quick-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-flow: row;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+}
+.okk-quick-actions > .okk-chip,
+.okk-quick-actions > .okk-refresh {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 62px;
+  min-height: 62px;
+  justify-content: center;
+  border: 1px solid rgba(238,238,245,.34);
+  background: linear-gradient(110deg, #19191d 0%, #0d0d10 52%, #17171b 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 3px 12px rgba(0,0,0,.36);
+}
+.okk-quick-actions > .okk-chip svg {
+  width: 23px;
+  height: 23px;
+}
+.okk-quick-actions > .okk-chip span {
+  white-space: nowrap;
+}
+.okk-quick-actions > .okk-refresh {
+  height: 54px;
+  min-height: 54px;
+}
+@media (max-width: 760px) {
+  .okk-quick-actions { grid-template-columns: minmax(0, 1fr) !important; gap: 9px; }
+  .okk-quick-actions > .okk-chip {
+    height: 56px;
+    min-height: 56px;
+    font-size: 14px;
+  }
+  .okk-quick-actions > .okk-refresh {
+    height: 52px;
+    min-height: 52px;
+  }
+}
