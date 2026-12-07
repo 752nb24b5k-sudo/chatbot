@@ -14,7 +14,7 @@
     "@ai-sdk/anthropic": "2.0.0-beta.8",
     "@ai-sdk/deepinfra": "1.0.0-beta.8",
     "@ai-sdk/fireworks": "1.0.0-beta.8",
-    "@ai-sdk/groq": "2.0.0-beta.6",
+    "@ai-sdk/groq": "1.0.0-beta.6",
     "@ai-sdk/react": "2.0.0-beta.25",
     "@vercel/analytics": "^2.0.1",
     "ai": "5.0.0-beta.25",
@@ -26,6 +26,7 @@
     "react-dom": "^19.0.0",
     "sonner": "^2.0.0",
     "streamdown": "^1.6.6",
+    "v0": "4.0.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {

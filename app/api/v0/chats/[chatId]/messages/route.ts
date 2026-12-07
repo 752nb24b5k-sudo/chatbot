@@ -24,16 +24,11 @@ export async function POST(request: Request, context: RouteContext) {
   const { chatId } = await context.params;
 
   try {
-    const upstream = await streamV0ChatMessage(
-      chatId,
-      payload.message,
-      request.signal,
-    );
-
+    const upstream = await streamV0ChatMessage(chatId, payload.message);
     return new Response(upstream.body, {
       status: upstream.status,
       headers: {
-        "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream",
+        "Content-Type": upstream.headers.get("content-type") ?? "text/event-stream; charset=utf-8",
         "Cache-Control": "no-cache, no-transform",
         "X-Accel-Buffering": "no",
       },
