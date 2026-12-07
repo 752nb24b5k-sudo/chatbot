@@ -2,797 +2,326 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{color-scheme:dark;--bg:#000;--fg:#f5f5f5;--muted:#999;--dim:#666;--line:#292929;--panel:#111}
-*{box-sizing:border-box}
-html,body{min-height:100%;margin:0;background:var(--bg);color:var(--fg)}
-body{font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-button,textarea,select{font:inherit}
-button{-webkit-tap-highlight-color:transparent;cursor:pointer}
-button:disabled{cursor:not-allowed}
-::selection{background:#555;color:#fff}
-.okk-app{min-height:100dvh;background:#000;display:flex;flex-direction:column}
-.okk-header{height:84px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,76px);background:#000}
-.okk-brand{text-decoration:none;color:#fff;display:inline-flex;align-items:center}
-.okk-mark{display:flex;align-items:center;font-weight:900;font-size:29px;letter-spacing:-.13em;line-height:1;transform:skew(-7deg)}
-.okk-mark span{font-weight:900;letter-spacing:-.15em}
-.okk-mark i{font-style:normal;font-size:24px;margin-left:2px}
-.okk-mark b{font-weight:900;margin-left:1px}
-.okk-header-right{display:flex;align-items:center;gap:20px}
-.okk-session-label{display:flex;align-items:center;gap:8px;color:#888;font:9px ui-monospace,monospace;letter-spacing:.13em}
-.okk-live-dot{width:6px;height:6px;border-radius:50%;background:#d8d8d8}
-.okk-menu-trigger{width:42px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:#f5f5f5}
-.okk-home{width:min(100%,1180px);margin:0 auto;padding:clamp(48px,8vh,110px) 28px 28px;flex:1;display:flex;flex-direction:column}
-.okk-hero{width:100%;display:flex;flex-direction:column;align-items:center}
-.okk-plan-pill{height:50px;display:flex;align-items:center;gap:13px;padding:0 19px;border:1px solid #303030;border-radius:999px;background:#090909;color:#dedede;font-size:15px;letter-spacing:-.02em}
-.okk-plan-pill strong{font-weight:700;color:#fff}
-.okk-pill-arrow{font-size:25px;line-height:1;margin-left:4px;color:#bbb}
-.okk-hero h1{margin:54px 0 38px;text-align:center;font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.055em;font-weight:650}
-.okk-prompt-box{width:100%;min-height:188px;padding:20px 21px 15px;border:1px solid #343434;border-radius:22px;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.025) inset;transition:border-color .18s}
-.okk-prompt-box:focus-within{border-color:#555}
-.okk-prompt-box textarea{display:block;width:100%;min-height:102px;max-height:240px;resize:vertical;padding:0;border:0;outline:0;background:transparent;color:#f4f4f4;font-size:20px;line-height:1.5}
-.okk-prompt-box textarea::placeholder{color:#929292}
-.okk-prompt-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.okk-prompt-options{display:flex;align-items:center;gap:8px}
-.okk-prompt-options select,.okk-reasoning{height:34px;max-width:180px;padding:0 10px;border:1px solid #292929;border-radius:8px;background:#151515;color:#aaa;font-size:11px}
-.okk-reasoning.active{border-color:#555;color:#eee}
-.okk-reasoning:disabled{opacity:.35}
-.okk-send{width:48px;height:48px;display:grid;place-items:center;border:1px solid #444;border-radius:13px;background:#eee;color:#090909;transition:opacity .16s,transform .16s}
-.okk-send:hover:not(:disabled){transform:translateY(-1px);background:#fff}
-.okk-send:disabled{background:#1b1b1b;color:#555;border-color:#393939;opacity:1}
-.okk-quick-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-.okk-chip,.okk-refresh{height:56px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 22px;border:1px solid #333;border-radius:999px;background:#111;color:#bcbcbc;font-size:17px;transition:border-color .16s,color .16s,background .16s}
-.okk-chip:hover,.okk-refresh:hover{border-color:#666;background:#171717;color:#fff}
-.okk-refresh{width:56px;padding:0}
-.okk-templates{margin-top:clamp(100px,15vh,180px)}
-.okk-section-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 30px}
-.okk-section-kicker{color:#777;font:9px ui-monospace,monospace;letter-spacing:.16em}
-.okk-section-heading h2{margin:8px 0 0;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.05em;font-weight:620}
-.okk-section-count{color:#666;font:10px ui-monospace,monospace;letter-spacing:.1em}
-.okk-template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.okk-template-card{min-width:0;padding:0;text-align:left;border:1px solid #252525;border-radius:17px;overflow:hidden;background:#050505;color:#eee;transition:border-color .18s,transform .18s}
-.okk-template-card:hover{border-color:#555;transform:translateY(-2px)}
-.okk-template-art{height:190px;position:relative;display:flex;align-items:center;justify-content:center;padding:15px;background:#050505;border-bottom:1px solid #202020;overflow:hidden}
-.okk-art-window{width:88%;height:100%;border:1px solid #282828;border-radius:5px;background:#080808;overflow:hidden}
-.okk-art-top{height:24px;display:flex;justify-content:space-between;padding:7px 9px;border-bottom:1px solid #222;color:#888;font:7px ui-monospace,monospace}
-.okk-art-layout{height:calc(100% - 24px);display:grid;grid-template-columns:26% 1fr}
-.okk-art-sidebar{padding:12px 8px;border-right:1px solid #222;display:flex;flex-direction:column;gap:10px}
-.okk-art-sidebar i{height:5px;width:75%;background:#242424;border-radius:2px}
-.okk-art-sidebar i:first-child{width:92%;background:#777}
-.okk-art-main{padding:14px 12px}
-.okk-art-main>b{display:block;width:48%;height:8px;margin-bottom:10px;background:#777;border-radius:2px}
-.okk-art-main>i{display:block;width:82%;height:4px;margin:6px 0;background:#292929;border-radius:2px}
-.okk-art-main>i:last-of-type{width:59%}
-.okk-art-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
-.okk-art-blocks span{height:48px;border:1px solid #292929;background:linear-gradient(145deg,#151515,#080808)}
-.okk-template-open{position:absolute;right:20px;top:20px;width:28px;height:28px;display:grid;place-items:center;border:1px solid #383838;border-radius:50%;background:#111;color:#ddd;font-size:14px}
-.okk-template-copy{display:flex;align-items:flex-start;gap:13px;padding:17px}
-.okk-template-number{padding-top:2px;color:#777;font:10px ui-monospace,monospace}
-.okk-template-copy strong{display:block;font-size:14px;font-weight:600}
-.okk-template-copy small{display:block;margin-top:6px;color:#858585;font-size:11px;line-height:1.5}
-.okk-home-footer{display:flex;justify-content:space-between;gap:15px;margin-top:auto;padding-top:45px;color:#555;font:8px ui-monospace,monospace;letter-spacing:.1em}
-.okk-menu-backdrop{position:fixed;z-index:50;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:flex;justify-content:flex-end}
-.okk-menu-panel{width:min(420px,100%);height:100%;padding:28px;background:#090909;border-left:1px solid #292929;display:flex;flex-direction:column}
-.okk-menu-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:30px;color:#777;font:10px ui-monospace,monospace;letter-spacing:.14em}
-.okk-menu-top button{width:34px;height:34px;display:grid;place-items:center;border:1px solid #333;background:#111;color:#eee}
-.okk-menu-item{min-height:62px;display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid #242424;background:transparent;color:#eee;text-decoration:none;text-align:left;font-size:16px}
-.okk-menu-item span{margin-left:auto;color:#777}
-.okk-menu-note{margin-top:auto;padding:20px 0;color:#777;font-size:12px;line-height:1.6}
-.okk-menu-version{padding-top:15px;border-top:1px solid #242424;color:#555;font:9px ui-monospace,monospace;letter-spacing:.12em}
-.okk-conversation{width:min(900px,100%);margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column;padding:20px 24px 18px}
-.okk-conversation-heading{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;color:#777;font:9px ui-monospace,monospace;letter-spacing:.13em}
-.okk-conversation-heading button{padding:8px 12px;border:1px solid #333;border-radius:999px;background:#101010;color:#ddd;font:11px Arial,sans-serif;letter-spacing:0}
-.okk-conversation>.message-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:25px;padding:28px 5px;scrollbar-width:thin;scrollbar-color:#333 transparent}
-.message-row{width:100%;display:flex;flex-direction:column;gap:8px}
-.message-meta{color:#777;font:9px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
-.message-content{max-width:100%;font-size:14px;line-height:1.8;color:#ddd;overflow-wrap:anywhere}
-.message-user{align-self:flex-end;max-width:min(86%,650px);padding:12px 15px;border:1px solid #303030;border-radius:14px;background:#171717;color:#f4f4f4}
-.message-assistant{max-width:780px}
-.message-content pre{overflow-x:auto;padding:14px;border:1px solid #292929;background:#080808;font-size:12px}
-.message-content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
-.reasoning-block{border-left:2px solid #555;padding-left:13px;color:#999;font-size:11px}
-.reasoning-toggle{display:flex;align-items:center;gap:7px;border:0;background:transparent;color:#aaa;padding:0;font-size:10px}
-.empty-state{padding:14px 0;color:#888;font-size:12px}
-.okk-chat-composer-wrap{flex:none}
-.okk-chat-prompt{min-height:130px}
-.okk-chat-prompt textarea{min-height:65px;font-size:16px}
-.okk-composer-caption{margin-top:9px;text-align:center;color:#555;font:8px ui-monospace,monospace;letter-spacing:.1em}
-@media(max-width:760px){
- .okk-header{height:72px;padding:0 23px}
- .okk-mark{font-size:27px}
- .okk-home{padding:clamp(58px,9vh,100px) 22px 22px}
- .okk-plan-pill{height:46px;padding:0 15px;gap:10px;font-size:12px}
- .okk-hero h1{max-width:100%;margin:48px 0 34px;font-size:clamp(32px,8.5vw,43px);letter-spacing:-.06em}
- .okk-prompt-box{min-height:190px;padding:19px 17px 14px;border-radius:22px}
- .okk-prompt-box textarea{min-height:112px;font-size:17px}
- .okk-prompt-options select,.okk-reasoning{max-width:135px;height:32px;font-size:10px}
- .okk-send{width:45px;height:45px}
- .okk-quick-actions{gap:10px;margin-top:25px}
- .okk-chip{height:48px;gap:9px;padding:0 15px;font-size:14px}
- .okk-chip svg{width:18px;height:18px}
- .okk-refresh{width:48px;height:48px}
- .okk-templates{margin-top:clamp(105px,15vh,155px)}
- .okk-section-heading{margin-bottom:24px}
- .okk-section-heading h2{font-size:32px}
- .okk-section-count{font-size:8px}
- .okk-template-grid{grid-template-columns:1fr;gap:13px}
- .okk-template-art{height:180px}
- .okk-template-copy{padding:15px}
- .okk-home-footer{padding-top:35px;flex-direction:column;gap:7px;line-height:1.5}
- .okk-session-label{display:none}
- .okk-conversation{padding:12px 14px max(14px,env(safe-area-inset-bottom))}
- .okk-conversation>.message-list{padding:20px 1px}
- .okk-chat-prompt{min-height:125px}
-}
-@media(max-width:390px){.okk-chip{font-size:12px;padding:0 12px}.okk-hero h1{font-size:31px}.okk-prompt-options select{max-width:118px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-
-/* OKK control shape: square corners for buttons and the complete message composer. */
-button,
-[role="button"],
-.okk-prompt-box,
-.okk-chat-prompt,
-.okk-chat-composer-wrap,
-.okk-prompt-box textarea,
-.okk-chat-prompt textarea,
-.okk-prompt-options select,
-.okk-reasoning {
-  border-radius: 0 !important;
-}
-
-
-/* --------------------------------------------------------------------------
-   OKK visual system — v0-inspired alignment, spacing and Lucide icon rhythm
-   -------------------------------------------------------------------------- */
+/* OKK Chat — unified interface system */
 :root {
-  --bg: #050505;
-  --fg: #fafafa;
+  color-scheme: dark;
+  --bg: #050506;
+  --surface: #0b0b0e;
+  --surface-raised: #111115;
+  --surface-hover: #17171c;
+  --line: rgba(255,255,255,.13);
+  --line-strong: rgba(255,255,255,.23);
+  --text: #f5f5f7;
   --muted: #a1a1aa;
-  --dim: #71717a;
-  --line: #27272a;
-  --panel: #0a0a0a;
-  --panel-raised: #101010;
-  --accent: #f4f4f5;
+  --subtle: #71717a;
+  --shadow: 0 18px 48px rgba(0,0,0,.42);
 }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; background: var(--bg); color: var(--text); }
 html { scroll-behavior: smooth; }
 body {
-  font-family: var(--font-geist-sans), Geist, ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.012em;
+  font-family: var(--font-geist-sans), Geist, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.012em;
 }
-button, select, textarea { font-family: inherit; }
-button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid #a1a1aa;
-  outline-offset: 3px;
-}
-.okk-app { min-height: 100svh; }
-.okk-header {
-  height: 68px;
-  padding-inline: max(24px, calc((100vw - 1160px) / 2));
-  border-bottom: 1px solid #1c1c1f;
-}
-.okk-mark { font-size: 26px; }
-.okk-header-right { gap: 12px; }
-.okk-session-label { font-size: 10px; letter-spacing: .08em; }
-.okk-menu-trigger { width: 38px; height: 38px; border: 1px solid transparent; }
-.okk-menu-trigger:hover { border-color: var(--line); background: #0d0d0d; }
-.okk-home {
-  width: min(100%, 1120px);
-  padding: clamp(64px, 9vh, 104px) 32px 28px;
-}
-.okk-hero { width: min(100%, 820px); margin-inline: auto; }
-.okk-plan-pill {
-  height: 36px;
-  padding: 0 12px;
-  gap: 9px;
-  border-radius: 0;
-  border-color: #303036;
-  background: #0b0b0d;
-  color: #c4c4cc;
-  font-size: 12px;
-}
-.okk-plan-pill svg { width: 15px; height: 15px; color: #d4d4d8; }
-.okk-pill-arrow { font-size: 19px; }
-.okk-hero h1 {
-  max-width: 760px;
-  margin: 34px 0 30px;
-  font-size: clamp(38px, 5.2vw, 58px);
-  line-height: 1.04;
-  letter-spacing: -.065em;
-  font-weight: 650;
-}
-.okk-prompt-box {
-  min-height: 174px;
-  padding: 18px;
-  border: 1px solid #34343a;
-  border-radius: 0;
-  background: #0c0c0e;
-  box-shadow: 0 1px 0 rgba(255,255,255,.025) inset;
-}
-.okk-prompt-box:focus-within { border-color: #66666f; }
-.okk-prompt-box textarea {
-  min-height: 100px;
-  padding: 2px 1px;
-  font-size: 16px;
-  line-height: 1.65;
-  letter-spacing: -.01em;
-}
-.okk-prompt-box textarea::placeholder { color: #71717a; }
-.okk-prompt-controls {
-  min-height: 38px;
-  align-items: center;
-  gap: 16px;
-}
-.okk-prompt-options { gap: 8px; min-width: 0; }
-.okk-prompt-options select, .okk-reasoning {
-  height: 34px;
-  max-width: 190px;
-  padding-inline: 10px;
-  border-radius: 0;
-  border-color: #303036;
-  background: #101012;
-  color: #b4b4bc;
-  font-size: 11px;
-}
-.okk-reasoning { padding-inline: 12px; }
-.okk-reasoning.active { border-color: #55555f; color: #f4f4f5; }
-.okk-send {
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  border-radius: 0;
-  border-color: #e4e4e7;
-  background: #e4e4e7;
-  color: #09090b;
-}
-.okk-send svg { width: 19px; height: 19px; stroke-width: 1.8; }
-.okk-send:hover:not(:disabled) { transform: translateY(-1px); background: #fff; }
-.okk-send:disabled { border-color: #333338; background: #18181b; color: #66666f; }
-.okk-quick-actions {
-  justify-content: flex-start;
-  gap: 8px;
-  margin-top: 16px;
-}
-.okk-chip, .okk-refresh {
-  height: 38px;
-  gap: 9px;
-  padding-inline: 12px;
-  border-radius: 0;
-  border-color: #29292f;
-  background: #09090b;
-  color: #a1a1aa;
-  font-size: 12px;
-}
-.okk-chip svg, .okk-refresh svg { width: 15px; height: 15px; stroke-width: 1.7; }
-.okk-chip:hover, .okk-refresh:hover { border-color: #66666f; background: #141417; color: #fafafa; }
-.okk-refresh { width: 38px; padding: 0; }
-.okk-templates { margin-top: clamp(76px, 12vh, 120px); }
-.okk-section-heading {
-  align-items: center;
-  margin-bottom: 18px;
-}
-.okk-section-kicker { font-size: 10px; letter-spacing: .13em; }
-.okk-section-heading h2 {
-  margin-top: 7px;
-  font-size: clamp(25px, 3.2vw, 34px);
-  letter-spacing: -.055em;
-}
-.okk-section-count { font-size: 10px; }
-.okk-template-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.okk-template-card {
-  border-radius: 0;
-  border-color: #29292f;
-  background: #09090b;
-}
-.okk-template-card:hover { border-color: #65656e; transform: translateY(-1px); }
-.okk-template-art {
-  height: 164px;
-  padding: 12px;
-  border-bottom-color: #29292f;
-  background: #08080a;
-}
-.okk-art-window { width: 100%; border-color: #303036; border-radius: 0; }
-.okk-art-top { border-bottom-color: #29292f; }
-.okk-art-sidebar { border-right-color: #29292f; }
-.okk-art-sidebar i, .okk-art-main>i { border-radius: 0; }
-.okk-art-main>b { border-radius: 0; }
-.okk-art-blocks span { border-color: #303036; }
-.okk-template-open {
-  top: 18px; right: 18px;
-  width: 26px; height: 26px;
-  border-radius: 0;
-  border-color: #424249;
-  background: #09090b;
-  font-size: 13px;
-}
-.okk-template-copy {
-  min-height: 82px;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 15px;
-}
-.okk-template-number { color: #71717a; font-size: 10px; }
-.okk-template-copy strong { font-size: 13px; letter-spacing: -.015em; }
-.okk-template-copy small { margin-top: 5px; color: #8b8b95; font-size: 11px; line-height: 1.55; }
-.okk-home-footer {
-  padding-top: 34px;
-  color: #66666f;
-  font-size: 9px;
-  letter-spacing: .08em;
-}
-.okk-menu-backdrop { background: rgba(0,0,0,.82); }
-.okk-menu-panel {
-  width: min(380px, 100%);
-  padding: 24px;
-  border-left-color: #303036;
-  background: #08080a;
-}
-.okk-menu-top { padding-bottom: 22px; }
-.okk-menu-top button, .okk-menu-item { border-radius: 0; }
-.okk-menu-top button { border-color: #303036; }
-.okk-menu-item { min-height: 54px; gap: 12px; font-size: 14px; }
-.okk-menu-item svg { width: 17px; height: 17px; color: #a1a1aa; stroke-width: 1.7; }
-.okk-menu-item:hover { color: #fff; background: #101012; }
-.okk-conversation {
-  width: min(100%, 880px);
-  padding: 18px 28px max(20px, env(safe-area-inset-bottom));
-}
-.okk-conversation-heading {
-  height: 44px;
-  border-bottom: 1px solid #202024;
-  color: #a1a1aa;
-  font-size: 10px;
-  letter-spacing: .1em;
-}
-.okk-conversation-heading button {
-  min-height: 32px;
-  padding: 0 11px;
-  border-radius: 0;
-  border-color: #303036;
-  background: #0b0b0d;
-  font-size: 11px;
-}
-.okk-conversation-heading button:hover { border-color: #66666f; color: #fff; }
-.okk-conversation>.message-list {
-  gap: 28px;
-  padding: 28px 2px;
-}
-.message-row { gap: 9px; }
-.message-meta { color: #85858f; font-size: 9px; letter-spacing: .12em; }
-.message-content { font-size: 14px; line-height: 1.8; }
-.message-user {
-  max-width: min(84%, 680px);
-  padding: 11px 14px;
-  border-radius: 0;
-  border-color: #34343a;
-  background: #141417;
-}
-.message-assistant { max-width: 100%; }
-.message-content pre {
-  border-radius: 0;
-  border-color: #303036;
-  background: #09090b;
-}
-.message-content :is(h1,h2,h3) { color: #fafafa; letter-spacing: -.035em; }
-.message-content a { color: #d4d4d8; text-decoration: underline; text-underline-offset: 3px; }
-.message-content :is(ul,ol) { padding-left: 1.4rem; }
-.reasoning-block { border-left-color: #52525b; color: #a1a1aa; }
-.reasoning-toggle { color: #a1a1aa; }
-.okk-chat-composer-wrap {
-  padding-top: 14px;
-  border-top: 1px solid #202024;
-}
-.okk-chat-prompt { min-height: 118px; }
-.okk-chat-prompt textarea { min-height: 58px; font-size: 14px; }
-.okk-composer-caption { margin-top: 8px; font-size: 9px; letter-spacing: .08em; }
-@media (max-width: 760px) {
-  .okk-header { height: 62px; padding-inline: 18px; }
-  .okk-home { padding: 58px 18px 20px; }
-  .okk-hero { width: 100%; }
-  .okk-plan-pill { height: 34px; font-size: 11px; }
-  .okk-hero h1 { margin: 34px 0 24px; font-size: clamp(34px, 9vw, 44px); }
-  .okk-prompt-box { min-height: 164px; padding: 14px; }
-  .okk-prompt-box textarea { min-height: 90px; font-size: 15px; }
-  .okk-prompt-controls { align-items: center; }
-  .okk-prompt-options select, .okk-reasoning { max-width: min(42vw, 160px); height: 32px; font-size: 10px; }
-  .okk-send { flex-basis: 34px; width: 34px; height: 34px; }
-  .okk-quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .okk-chip { width: 100%; justify-content: flex-start; height: 40px; padding-inline: 10px; font-size: 11px; }
-  .okk-refresh { width: 100%; height: 40px; grid-column: 1 / -1; }
-  .okk-templates { margin-top: 64px; }
-  .okk-section-heading { margin-bottom: 14px; }
-  .okk-section-heading h2 { font-size: 27px; }
-  .okk-template-grid { grid-template-columns: 1fr; gap: 10px; }
-  .okk-template-card { display: grid; grid-template-columns: 112px minmax(0,1fr); min-height: 108px; }
-  .okk-template-art { height: 100%; min-height: 108px; padding: 8px; border-right: 1px solid #29292f; border-bottom: 0; }
-  .okk-art-window { width: 100%; }
-  .okk-art-top { height: 18px; padding: 5px; font-size: 6px; }
-  .okk-art-layout { height: calc(100% - 18px); }
-  .okk-art-sidebar { padding: 7px 5px; gap: 6px; }
-  .okk-art-main { padding: 8px 6px; }
-  .okk-art-blocks { gap: 3px; margin-top: 8px; }
-  .okk-art-blocks span { height: 22px; }
-  .okk-template-open { top: 12px; right: 12px; width: 21px; height: 21px; }
-  .okk-template-copy { min-height: 108px; align-items: center; padding: 12px; }
-  .okk-home-footer { gap: 8px; padding-top: 28px; font-size: 8px; }
-  .okk-conversation { padding: 10px 14px max(14px, env(safe-area-inset-bottom)); }
-  .okk-conversation>.message-list { gap: 22px; padding: 20px 0; }
-  .message-user { max-width: 92%; }
-  .okk-chat-prompt { min-height: 112px; }
-}
-@media (max-width: 390px) {
-  .okk-home { padding-inline: 14px; }
-  .okk-hero h1 { font-size: 32px; }
-  .okk-chip { font-size: 10px; }
-  .okk-template-card { grid-template-columns: 96px minmax(0,1fr); }
-  .okk-template-copy { gap: 8px; padding: 10px; }
-  .okk-template-copy small { font-size: 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
+button, textarea, select { font: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; }
+::selection { background: #555; color: #fff; }
+:focus-visible { outline: 2px solid #d4d4d8; outline-offset: 3px; }
 
-
-/* Four featured tools: equal cards, aligned as a clean 2×2 grid. */
-.okk-template-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  grid-auto-rows: 1fr;
-  align-items: stretch;
-  gap: 12px;
-}
-.okk-template-card {
-  display: flex !important;
-  flex-direction: column;
-  align-self: stretch;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-}
-.okk-template-art {
-  flex: 0 0 148px;
-  width: 100%;
-  height: 148px !important;
-  min-height: 148px;
-  border-right: 0 !important;
-  border-bottom: 1px solid #29292f !important;
-}
-.okk-template-copy {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  align-content: center;
-  align-items: center;
-  column-gap: 10px;
-  width: 100%;
-  min-height: 88px;
-  height: 88px;
-  padding: 12px 14px;
-  text-align: left;
-}
-.okk-template-copy strong {
-  min-width: 0;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-.okk-template-copy small {
-  grid-column: 2;
-  min-height: 2.8em;
-  margin-top: 4px;
-  line-height: 1.4;
-}
-.okk-template-number {
-  grid-row: 1 / span 2;
-  align-self: center;
-  text-align: center;
-}
-@media (max-width: 760px) {
-  .okk-template-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 9px;
-  }
-  .okk-template-card {
-    display: flex !important;
-    min-height: 0;
-  }
-  .okk-template-art {
-    flex-basis: 104px;
-    height: 104px !important;
-    min-height: 104px;
-    padding: 7px;
-  }
-  .okk-template-copy {
-    grid-template-columns: 18px minmax(0, 1fr);
-    min-height: 78px;
-    height: 78px;
-    column-gap: 7px;
-    padding: 9px 8px;
-  }
-  .okk-template-copy strong { font-size: 11px; }
-  .okk-template-copy small {
-    min-height: 2.6em;
-    font-size: 9px;
-    line-height: 1.3;
-  }
-  .okk-template-number { font-size: 9px; }
-  .okk-template-open { top: 7px; right: 7px; width: 20px; height: 20px; }
-}
-@media (max-width: 360px) {
-  .okk-template-grid { gap: 7px; }
-  .okk-template-art { flex-basis: 90px; height: 90px !important; min-height: 90px; }
-  .okk-template-copy { grid-template-columns: 15px minmax(0,1fr); gap: 5px; padding-inline: 6px; }
-  .okk-template-copy strong { font-size: 10px; }
-}
-
-
-/* Brand lockup: app symbol first, OKK Chat wordmark beside it. */
-.okk-brand-lockup{display:inline-flex;align-items:center;gap:10px;min-width:0}
-.okk-app-icon{display:block;width:34px;height:34px;object-fit:contain;flex:none}
-.okk-wordmark{display:block;width:94px;height:36px;object-fit:contain;object-position:left center;flex:none}
-.okk-template-art{flex-basis:164px;height:164px!important;min-height:164px}
-.okk-template-copy{height:96px;min-height:96px}
-@media(max-width:760px){
- .okk-app-icon{width:30px;height:30px}
- .okk-wordmark{width:82px;height:32px}
- .okk-template-art{flex-basis:116px;height:116px!important;min-height:116px}
- .okk-template-copy{height:84px;min-height:84px}
-}
-@media(max-width:360px){
- .okk-app-icon{width:27px;height:27px}
- .okk-wordmark{width:74px;height:29px}
-}
-
-
-/* Reference-matched home finish: single wordmark, substantial tool controls,
-   and a restrained layered graphite surface. */
 .okk-app {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.075), transparent 34rem),
-    radial-gradient(ellipse at 0% 48%, rgba(255,255,255,.025), transparent 28rem),
-    linear-gradient(180deg, #09090b 0%, #030304 48%, #08080a 100%);
-}
-.okk-header {
-  background: linear-gradient(180deg, rgba(15,15,17,.96), rgba(5,5,6,.94));
-  border-bottom: 1px solid rgba(255,255,255,.14);
-  box-shadow: 0 1px 0 rgba(255,255,255,.035), 0 10px 28px rgba(0,0,0,.38);
-}
-.okk-brand-lockup { gap: 0; }
-.okk-app-icon { display: none !important; }
-.okk-wordmark {
-  width: 112px;
-  height: 46px;
-  object-fit: contain;
-  object-position: left center;
-  filter: drop-shadow(0 1px 5px rgba(255,255,255,.13));
-}
-.okk-home { position: relative; isolation: isolate; }
-.okk-home::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 5% auto;
-  height: 520px;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 5%, rgba(255,255,255,.045), transparent 68%);
-}
-.okk-prompt-box {
-  background: linear-gradient(145deg, rgba(22,22,25,.96), rgba(8,8,10,.98));
-  border-color: rgba(235,235,242,.27);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.10),
-    inset 0 -1px 0 rgba(255,255,255,.035),
-    0 1px 0 rgba(255,255,255,.06),
-    0 12px 30px rgba(0,0,0,.34);
-}
-.okk-quick-actions {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-  margin-top: 16px;
-}
-.okk-chip,
-.okk-refresh {
   position: relative;
   isolation: isolate;
-  width: 100%;
-  min-width: 0;
-  height: 72px;
-  min-height: 72px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  padding: 0 12px;
-  overflow: hidden;
-  border: 1px solid rgba(238,238,245,.30);
-  border-radius: 0 !important;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: clip;
   background:
-    linear-gradient(155deg, rgba(34,34,38,.92) 0%, rgba(15,15,18,.98) 48%, rgba(7,7,9,.99) 100%);
-  color: #f0f0f3;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -.015em;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    inset 0 -1px 0 rgba(255,255,255,.055),
-    0 2px 0 rgba(255,255,255,.055),
-    0 7px 18px rgba(0,0,0,.42);
-  transition: border-color .18s, background .18s, box-shadow .18s, transform .18s;
+    radial-gradient(ellipse 70% 42% at 50% -8%, rgba(255,255,255,.075), transparent 72%),
+    radial-gradient(ellipse 36% 34% at 100% 44%, rgba(255,255,255,.025), transparent 75%),
+    linear-gradient(180deg, #09090b 0%, #050506 46%, #08080a 100%);
 }
-.okk-chip::before,
-.okk-refresh::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 1px;
-  pointer-events: none;
-  background: linear-gradient(115deg, rgba(255,255,255,.075), transparent 38%, transparent 72%, rgba(255,255,255,.025));
-}
-.okk-chip svg {
-  flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
-  color: #ededf0;
-  stroke-width: 1.8;
-}
-.okk-chip span { min-width: 0; white-space: nowrap; }
-.okk-chip:hover,
-.okk-refresh:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255,255,255,.62);
-  background: linear-gradient(155deg, #29292e, #111114 58%, #09090b);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.22),
-    0 0 0 1px rgba(255,255,255,.07),
-    0 10px 24px rgba(0,0,0,.5);
-}
-.okk-refresh {
-  grid-column: 1 / -1;
-  height: 72px;
-  min-height: 72px;
-}
-.okk-refresh svg { width: 27px; height: 27px; stroke-width: 1.8; }
-@media (max-width: 760px) {
-  .okk-wordmark { width: 96px; height: 40px; }
-  .okk-quick-actions { gap: 10px; margin-top: 16px; }
-  .okk-chip {
-    height: 56px;
-    min-height: 56px;
-    gap: 9px;
-    padding-inline: 8px;
-    font-size: 13px;
-  }
-  .okk-chip svg { width: 22px; height: 22px; }
-  .okk-refresh { height: 56px; min-height: 56px; }
-}
-@media (max-width: 390px) {
-  .okk-chip { gap: 7px; padding-inline: 5px; font-size: 11px; }
-  .okk-chip svg { width: 20px; height: 20px; }
-}
-
-
-/* Full-width tool rows: match the prompt composer edges exactly. */
-.okk-hero > .okk-prompt-box,
-.okk-hero > .okk-quick-actions {
+.okk-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: 0 0 76px;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
-  max-width: none;
+  padding-inline: max(24px, calc((100vw - 1160px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(16,16,19,.96), rgba(7,7,9,.94));
+  box-shadow: 0 8px 26px rgba(0,0,0,.25);
 }
-.okk-quick-actions {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  grid-auto-flow: row;
-  gap: 10px;
-  width: 100%;
-  margin-top: 16px;
-}
-.okk-quick-actions > .okk-chip,
-.okk-quick-actions > .okk-refresh {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-  height: 62px;
-  min-height: 62px;
-  justify-content: center;
-  border: 1px solid rgba(238,238,245,.34);
-  background: linear-gradient(110deg, #19191d 0%, #0d0d10 52%, #17171b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 3px 12px rgba(0,0,0,.36);
-}
-.okk-quick-actions > .okk-chip svg {
-  width: 23px;
-  height: 23px;
-}
-.okk-quick-actions > .okk-chip span {
-  white-space: nowrap;
-}
-.okk-quick-actions > .okk-refresh {
-  height: 54px;
-  min-height: 54px;
-}
-@media (max-width: 760px) {
-  .okk-quick-actions { grid-template-columns: minmax(0, 1fr) !important; gap: 9px; }
-  .okk-quick-actions > .okk-chip {
-    height: 56px;
-    min-height: 56px;
-    font-size: 14px;
-  }
-  .okk-quick-actions > .okk-refresh {
-    height: 52px;
-    min-height: 52px;
-  }
-}
-
-
-/* Requested composition: full-width composer, 2x2 tools, centered refresh. */
-.okk-hero > .okk-prompt-box,
-.okk-hero > .okk-quick-actions {
-  width: 100%;
-  max-width: none;
-}
-.okk-quick-actions {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  grid-auto-flow: row;
-  gap: 10px;
-  width: 100%;
-  margin-top: 16px;
-}
-.okk-quick-actions > .okk-chip {
-  grid-column: auto;
-  width: 100%;
-  min-width: 0;
-  min-height: 64px;
-  height: 64px;
-  justify-content: center;
-  gap: 12px;
-  padding: 0 12px;
-  border: 1px solid rgba(238,238,245,.34);
-  background: linear-gradient(110deg, #19191d 0%, #0d0d10 52%, #17171b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 3px 12px rgba(0,0,0,.36);
-}
-.okk-quick-actions > .okk-chip svg { width: 23px; height: 23px; flex: 0 0 auto; }
-.okk-quick-actions > .okk-chip span { white-space: nowrap; }
-.okk-quick-actions > .okk-refresh {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: min(52%, 360px);
-  min-width: 150px;
-  height: 54px;
-  min-height: 54px;
-  border: 1px solid rgba(238,238,245,.34);
-  background: linear-gradient(110deg, #19191d 0%, #0d0d10 52%, #17171b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 3px 12px rgba(0,0,0,.36);
-}
-@media (max-width: 760px) {
-  .okk-quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px; }
-  .okk-quick-actions > .okk-chip {
-    height: 60px;
-    min-height: 60px;
-    gap: 8px;
-    padding-inline: 7px;
-    font-size: 13px;
-  }
-  .okk-quick-actions > .okk-chip svg { width: 20px; height: 20px; }
-  .okk-quick-actions > .okk-refresh { width: 52%; height: 52px; min-height: 52px; }
-}
-@media (max-width: 360px) {
-  .okk-quick-actions > .okk-chip { font-size: 11px; gap: 6px; }
-}
-
-
-/* Restore the supplied OKK wordmark as the single, prominent header logo. */
+.okk-brand { display: inline-flex; align-items: center; color: #fff; text-decoration: none; }
 .okk-brand-lockup { display: inline-flex; align-items: center; gap: 0; }
 .okk-app-icon { display: none !important; }
 .okk-wordmark {
   display: block;
   width: 148px;
-  height: 58px;
+  height: 56px;
   object-fit: contain;
   object-position: left center;
-  filter: drop-shadow(0 1px 7px rgba(255,255,255,.10));
+  filter: drop-shadow(0 1px 8px rgba(255,255,255,.12));
 }
+.okk-header-right { display: flex; align-items: center; gap: 16px; }
+.okk-session-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .1em;
+}
+.okk-live-dot { width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8; }
+.okk-menu-trigger {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+}
+.okk-menu-trigger:hover { border-color: var(--line); background: var(--surface-hover); }
+
+.okk-home {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: clamp(58px, 8vh, 92px) 28px 30px;
+}
+.okk-hero { display: flex; width: min(100%, 820px); flex-direction: column; align-items: center; margin-inline: auto; }
+.okk-plan-pill {
+  display: inline-flex;
+  height: 42px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 15px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(110deg, #17171b, #0b0b0e 65%, #121216);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 5px 18px rgba(0,0,0,.25);
+  color: #d4d4d8;
+  font-size: 13px;
+}
+.okk-plan-pill svg { width: 17px; height: 17px; }
+.okk-plan-pill strong { color: #fff; font-weight: 650; }
+.okk-pill-arrow { margin-left: 4px; color: #d4d4d8; font-size: 23px; line-height: 1; }
+.okk-hero h1 {
+  max-width: 760px;
+  margin: 38px 0 30px;
+  color: #fafafa;
+  text-align: center;
+  font-size: clamp(38px, 5.5vw, 60px);
+  font-weight: 680;
+  line-height: 1.04;
+  letter-spacing: -.065em;
+}
+.okk-prompt-box {
+  width: 100%;
+  min-height: 184px;
+  padding: 19px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(145deg, rgba(24,24,28,.97), rgba(9,9,12,.99) 62%, rgba(15,15,18,.98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(255,255,255,.035), 0 14px 36px rgba(0,0,0,.38);
+  transition: border-color .18s, box-shadow .18s;
+}
+.okk-prompt-box:focus-within { border-color: rgba(255,255,255,.48); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(255,255,255,.055), 0 16px 40px rgba(0,0,0,.42); }
+.okk-prompt-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 104px;
+  max-height: 240px;
+  resize: vertical;
+  padding: 2px 1px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.okk-prompt-box textarea::placeholder { color: #85858f; }
+.okk-prompt-controls { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; }
+.okk-prompt-options { display: flex; min-width: 0; align-items: center; gap: 9px; }
+.okk-prompt-options select, .okk-reasoning {
+  max-width: 190px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  background: #111115;
+  color: #d4d4d8;
+  font-size: 12px;
+}
+.okk-reasoning.active { border-color: rgba(255,255,255,.48); color: #fff; }
+.okk-reasoning:disabled { opacity: .4; }
+.okk-send {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #eee;
+  background: #eee;
+  color: #09090b;
+  transition: transform .16s, background .16s;
+}
+.okk-send:hover:not(:disabled) { transform: translateY(-1px); background: #fff; }
+.okk-send:disabled { border-color: #38383e; background: #1a1a1f; color: #696973; }
+
+.okk-quick-actions {
+  display: grid !important;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 11px;
+  margin-top: 15px;
+}
+.okk-chip, .okk-refresh {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 68px;
+  min-height: 68px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(145deg, #202025 0%, #111115 54%, #09090c 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), inset 0 -1px 0 rgba(255,255,255,.045), 0 3px 0 rgba(255,255,255,.035), 0 9px 22px rgba(0,0,0,.38);
+  color: #eeeef1;
+  font-size: 15px;
+  font-weight: 520;
+  letter-spacing: -.015em;
+  transition: transform .16s, border-color .16s, background .16s, box-shadow .16s;
+}
+.okk-chip::before, .okk-refresh::before {
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(255,255,255,.035);
+  content: "";
+  pointer-events: none;
+}
+.okk-chip svg { flex: 0 0 auto; width: 23px; height: 23px; color: #f4f4f5; stroke-width: 1.8; }
+.okk-chip span { min-width: 0; white-space: nowrap; }
+.okk-chip:hover, .okk-refresh:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.62);
+  background: linear-gradient(145deg, #29292f, #151519 60%, #0c0c10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 0 0 1px rgba(255,255,255,.06), 0 12px 26px rgba(0,0,0,.48);
+  color: #fff;
+}
+.okk-refresh {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(52%, 360px);
+  height: 56px;
+  min-height: 56px;
+}
+.okk-refresh svg { width: 23px; height: 23px; stroke-width: 1.8; }
+
+.okk-templates { margin-top: clamp(84px, 12vh, 138px); }
+.okk-section-heading { display: flex; align-items: flex-end; justify-content: space-between; margin: 0 0 22px; }
+.okk-section-kicker { color: #888891; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .16em; }
+.okk-section-heading h2 { margin: 8px 0 0; color: #f5f5f7; font-size: clamp(27px, 3.5vw, 38px); font-weight: 650; line-height: 1.1; letter-spacing: -.055em; }
+.okk-section-count { color: #777780; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
+.okk-template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.okk-template-card { min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); background: #09090c; color: #eee; text-align: left; transition: transform .18s, border-color .18s; }
+.okk-template-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.okk-template-art { position: relative; display: flex; height: 170px; align-items: center; justify-content: center; padding: 13px; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(145deg, #101014, #070709); }
+.okk-art-window { width: 100%; height: 100%; overflow: hidden; border: 1px solid #33333a; background: #09090c; }
+.okk-art-top { display: flex; height: 24px; justify-content: space-between; padding: 7px 9px; border-bottom: 1px solid #29292f; color: #9999a2; font: 7px ui-monospace, monospace; }
+.okk-art-layout { display: grid; height: calc(100% - 24px); grid-template-columns: 26% 1fr; }
+.okk-art-sidebar { display: flex; flex-direction: column; gap: 10px; padding: 12px 8px; border-right: 1px solid #29292f; }
+.okk-art-sidebar i { width: 75%; height: 5px; background: #29292f; }
+.okk-art-sidebar i:first-child { width: 92%; background: #777780; }
+.okk-art-main { padding: 14px 12px; }
+.okk-art-main>b { display: block; width: 48%; height: 8px; margin-bottom: 10px; background: #777780; }
+.okk-art-main>i { display: block; width: 82%; height: 4px; margin: 6px 0; background: #29292f; }
+.okk-art-main>i:last-of-type { width: 59%; }
+.okk-art-blocks { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 14px; }
+.okk-art-blocks span { height: 42px; border: 1px solid #303036; background: linear-gradient(145deg,#18181d,#09090c); }
+.okk-template-open { position: absolute; top: 18px; right: 18px; display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid #45454d; background: #101014; color: #eee; }
+.okk-template-copy { display: flex; min-height: 82px; align-items: flex-start; gap: 12px; padding: 15px; }
+.okk-template-number { padding-top: 2px; color: #85858e; font: 10px ui-monospace, monospace; }
+.okk-template-copy strong { display: block; color: #eee; font-size: 13px; font-weight: 620; }
+.okk-template-copy small { display: block; margin-top: 5px; color: #92929b; font-size: 11px; line-height: 1.5; }
+.okk-home-footer { display: flex; justify-content: space-between; gap: 14px; margin-top: auto; padding-top: 42px; color: #696971; font: 9px ui-monospace, monospace; letter-spacing: .09em; }
+
+.okk-menu-backdrop { position: fixed; z-index: 50; inset: 0; display: flex; justify-content: flex-end; background: rgba(0,0,0,.78); backdrop-filter: blur(10px); }
+.okk-menu-panel { display: flex; width: min(400px,100%); height: 100%; flex-direction: column; padding: 26px; border-left: 1px solid var(--line-strong); background: #09090c; }
+.okk-menu-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; color: #9999a2; font: 10px ui-monospace,monospace; letter-spacing: .14em; }
+.okk-menu-top button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); background: #111115; color: #fff; }
+.okk-menu-item { display: flex; min-height: 58px; align-items: center; gap: 13px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: #eee; text-align: left; text-decoration: none; font-size: 15px; }
+.okk-menu-item span { margin-left: auto; color: #888; }
+.okk-menu-note { margin-top: auto; padding: 20px 0; color: #92929b; font-size: 12px; line-height: 1.6; }
+.okk-menu-version { padding-top: 15px; border-top: 1px solid var(--line); color: #666; font: 9px ui-monospace,monospace; letter-spacing: .12em; }
+
+.okk-conversation { display: flex; width: min(100%,900px); min-height: 0; flex: 1; flex-direction: column; margin: 0 auto; padding: 18px 26px max(20px,env(safe-area-inset-bottom)); }
+.okk-conversation-heading { display: flex; height: 44px; flex: 0 0 44px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); color: #9999a2; font: 10px ui-monospace,monospace; letter-spacing: .1em; }
+.okk-conversation-heading button { min-height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); background: #101014; color: #eee; font-size: 12px; }
+.okk-conversation>.message-list { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 26px; overflow-y: auto; padding: 28px 3px; scrollbar-width: thin; scrollbar-color: #333 transparent; }
+.message-row { display: flex; width: 100%; flex-direction: column; gap: 9px; }
+.message-meta { color: #85858e; font: 9px ui-monospace,monospace; letter-spacing: .11em; text-transform: uppercase; }
+.message-content { max-width: 100%; overflow-wrap: anywhere; color: #ddd; font-size: 14px; line-height: 1.8; }
+.message-user { max-width: min(86%,680px); align-self: flex-end; padding: 12px 15px; border: 1px solid var(--line-strong); background: #17171c; color: #f5f5f7; }
+.message-assistant { max-width: 100%; }
+.message-content pre { overflow-x: auto; padding: 14px; border: 1px solid var(--line); background: #09090c; font-size: 12px; }
+.message-content code { font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: .9em; }
+.message-content :is(h1,h2,h3) { color: #fafafa; letter-spacing: -.035em; }
+.message-content a { color: #e4e4e7; text-decoration: underline; text-underline-offset: 3px; }
+.reasoning-block { padding-left: 13px; border-left: 2px solid #52525b; color: #a1a1aa; font-size: 11px; }
+.reasoning-toggle { display: flex; align-items: center; gap: 7px; padding: 0; border: 0; background: transparent; color: #aaa; font-size: 10px; }
+.empty-state { padding: 14px 0; color: #888; font-size: 12px; }
+.okk-chat-composer-wrap { flex: none; padding-top: 14px; border-top: 1px solid var(--line); }
+.okk-chat-prompt { min-height: 126px; }
+.okk-chat-prompt textarea { min-height: 62px; font-size: 15px; }
+.okk-composer-caption { margin-top: 9px; color: #666; text-align: center; font: 9px ui-monospace,monospace; letter-spacing: .09em; }
+
 @media (max-width: 760px) {
-  .okk-wordmark { width: 132px; height: 52px; }
+  .okk-header { flex-basis: 68px; padding-inline: 18px; }
+  .okk-wordmark { width: 132px; height: 50px; }
+  .okk-home { padding: 54px 18px 22px; }
+  .okk-hero { width: 100%; }
+  .okk-plan-pill { height: 38px; gap: 9px; font-size: 11px; }
+  .okk-hero h1 { margin: 34px 0 25px; font-size: clamp(34px,8.8vw,45px); }
+  .okk-prompt-box { min-height: 166px; padding: 15px; }
+  .okk-prompt-box textarea { min-height: 92px; font-size: 15px; }
+  .okk-prompt-options select, .okk-reasoning { max-width: min(42vw,160px); height: 34px; padding-inline: 8px; font-size: 10px; }
+  .okk-send { flex-basis: 38px; width: 38px; height: 38px; }
+  .okk-quick-actions { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 9px; margin-top: 13px; }
+  .okk-chip { height: 60px; min-height: 60px; gap: 8px; padding-inline: 7px; font-size: 13px; }
+  .okk-chip svg { width: 20px; height: 20px; }
+  .okk-refresh { width: 54%; height: 52px; min-height: 52px; }
+  .okk-templates { margin-top: 88px; }
+  .okk-section-heading { margin-bottom: 18px; }
+  .okk-section-heading h2 { font-size: 30px; }
+  .okk-template-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .okk-template-art { height: 132px; padding: 8px; }
+  .okk-template-copy { min-height: 76px; gap: 8px; padding: 11px; }
+  .okk-template-copy strong { font-size: 12px; }
+  .okk-template-copy small { font-size: 10px; }
+  .okk-home-footer { flex-direction: column; gap: 7px; padding-top: 32px; line-height: 1.5; }
+  .okk-session-label { display: none; }
+  .okk-conversation { padding: 12px 14px max(14px,env(safe-area-inset-bottom)); }
+  .okk-conversation>.message-list { padding: 20px 1px; }
+  .okk-chat-prompt { min-height: 120px; }
 }
-@media (max-width: 360px) {
-  .okk-wordmark { width: 120px; height: 48px; }
+@media (max-width: 380px) {
+  .okk-home { padding-inline: 14px; }
+  .okk-wordmark { width: 120px; height: 46px; }
+  .okk-chip { gap: 6px; padding-inline: 5px; font-size: 11px; }
+  .okk-chip svg { width: 18px; height: 18px; }
+  .okk-prompt-options { gap: 5px; }
+  .okk-prompt-options select, .okk-reasoning { max-width: 39vw; font-size: 9px; }
+  .okk-template-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
