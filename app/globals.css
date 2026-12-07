@@ -429,3 +429,95 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* Four featured tools: equal cards, aligned as a clean 2×2 grid. */
+.okk-template-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 12px;
+}
+.okk-template-card {
+  display: flex !important;
+  flex-direction: column;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.okk-template-art {
+  flex: 0 0 148px;
+  width: 100%;
+  height: 148px !important;
+  min-height: 148px;
+  border-right: 0 !important;
+  border-bottom: 1px solid #29292f !important;
+}
+.okk-template-copy {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  min-height: 88px;
+  height: 88px;
+  padding: 12px 14px;
+  text-align: left;
+}
+.okk-template-copy strong {
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.okk-template-copy small {
+  grid-column: 2;
+  min-height: 2.8em;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.okk-template-number {
+  grid-row: 1 / span 2;
+  align-self: center;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .okk-template-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px;
+  }
+  .okk-template-card {
+    display: flex !important;
+    min-height: 0;
+  }
+  .okk-template-art {
+    flex-basis: 104px;
+    height: 104px !important;
+    min-height: 104px;
+    padding: 7px;
+  }
+  .okk-template-copy {
+    grid-template-columns: 18px minmax(0, 1fr);
+    min-height: 78px;
+    height: 78px;
+    column-gap: 7px;
+    padding: 9px 8px;
+  }
+  .okk-template-copy strong { font-size: 11px; }
+  .okk-template-copy small {
+    min-height: 2.6em;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+  .okk-template-number { font-size: 9px; }
+  .okk-template-open { top: 7px; right: 7px; width: 20px; height: 20px; }
+}
+@media (max-width: 360px) {
+  .okk-template-grid { gap: 7px; }
+  .okk-template-art { flex-basis: 90px; height: 90px !important; min-height: 90px; }
+  .okk-template-copy { grid-template-columns: 15px minmax(0,1fr); gap: 5px; padding-inline: 6px; }
+  .okk-template-copy strong { font-size: 10px; }
+}
