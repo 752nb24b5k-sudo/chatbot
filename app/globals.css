@@ -126,8 +126,10 @@ button:disabled{cursor:not-allowed}
 @media(max-width:390px){.okk-chip{font-size:12px;padding:0 12px}.okk-hero h1{font-size:31px}.okk-prompt-options select{max-width:118px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-/* OKK control shape: keep every interactive button square-cornered. */
+/* OKK control shape: keep every interactive button and message composer square-cornered. */
 button,
-[role="button"] {
+[role="button"],
+.okk-prompt-box,
+.okk-chat-prompt {
   border-radius: 0 !important;
 }
