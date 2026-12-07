@@ -325,3 +325,67 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Conversation viewport fix: keep the composer anchored and scroll messages only. */
+.okk-app:has(.okk-conversation) {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.okk-app:has(.okk-conversation) .okk-header {
+  flex: 0 0 76px;
+}
+.okk-conversation {
+  width: min(100%, 900px);
+  height: calc(100vh - 76px);
+  height: calc(100dvh - 76px);
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+}
+.okk-conversation > .message-list,
+.okk-conversation > .message-list.message-list {
+  display: flex;
+  min-height: 0;
+  height: 0;
+  flex: 1 1 0%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.okk-chat-composer-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(5,5,6,.94), #050506 24%);
+}
+.okk-chat-prompt {
+  width: 100%;
+  min-height: 148px;
+  flex: 0 0 auto;
+}
+.okk-chat-prompt textarea {
+  min-height: 76px;
+  max-height: 180px;
+  resize: none;
+}
+@media (max-width: 760px) {
+  .okk-app:has(.okk-conversation) .okk-header { flex-basis: 68px; }
+  .okk-conversation {
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
+    padding: 8px 14px max(6px, env(safe-area-inset-bottom));
+  }
+  .okk-conversation-heading { flex: 0 0 40px; height: 40px; }
+  .okk-conversation > .message-list { padding: 14px 1px; }
+  .okk-chat-composer-wrap { padding-top: 10px; }
+  .okk-chat-prompt { min-height: 142px; padding: 13px; }
+  .okk-chat-prompt textarea { min-height: 72px; font-size: 15px; }
+  .okk-composer-caption { margin-top: 6px; font-size: 8px; }
+}
