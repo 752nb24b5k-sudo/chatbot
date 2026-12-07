@@ -440,3 +440,73 @@ button:disabled { cursor: not-allowed; }
   .okk-chip { min-width: 0; }
   .okk-chip span { overflow: hidden; text-overflow: ellipsis; }
 }
+
+
+/* Hard layout invariant: only the transcript may shrink; composer stays intrinsic. */
+.okk-app:has(.okk-conversation) {
+  display: flex;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.okk-app:has(.okk-conversation) > .okk-header {
+  flex: 0 0 76px;
+}
+.okk-app > .okk-conversation {
+  display: grid;
+  grid-template-rows: 44px minmax(0, 1fr) auto;
+  flex: 1 1 0;
+  width: min(100%, 900px);
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.okk-app > .okk-conversation > .message-list {
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.okk-app > .okk-conversation > .okk-chat-composer-wrap {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: none;
+  align-self: end;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.okk-app > .okk-conversation .okk-chat-prompt {
+  display: block;
+  width: 100%;
+  min-height: 148px;
+  height: auto;
+  flex: none;
+}
+.okk-app > .okk-conversation .okk-chat-prompt textarea {
+  display: block;
+  min-height: 76px;
+  max-height: 180px;
+  resize: none;
+}
+@media (max-width: 760px) {
+  .okk-app:has(.okk-conversation) > .okk-header { flex-basis: 68px; }
+  .okk-app > .okk-conversation {
+    grid-template-rows: 40px minmax(0, 1fr) auto;
+    padding: 8px 14px max(6px, env(safe-area-inset-bottom));
+  }
+  .okk-app > .okk-conversation > .okk-chat-composer-wrap {
+    padding-top: 10px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .okk-app > .okk-conversation .okk-chat-prompt {
+    min-height: 142px;
+    padding: 13px;
+  }
+  .okk-app > .okk-conversation .okk-chat-prompt textarea {
+    min-height: 72px;
+    font-size: 15px;
+  }
+}
