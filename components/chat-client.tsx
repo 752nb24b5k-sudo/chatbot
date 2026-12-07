@@ -6,7 +6,6 @@ import { useChat } from "@ai-sdk/react";
 import {
   Activity,
   ArrowUp,
-  Code2,
   Image as ImageIcon,
   Mail,
   Menu,
