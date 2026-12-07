@@ -521,3 +521,21 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
   .okk-template-copy { grid-template-columns: 15px minmax(0,1fr); gap: 5px; padding-inline: 6px; }
   .okk-template-copy strong { font-size: 10px; }
 }
+
+
+/* Brand lockup: app symbol first, OKK Chat wordmark beside it. */
+.okk-brand-lockup{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.okk-app-icon{display:block;width:34px;height:34px;object-fit:contain;flex:none}
+.okk-wordmark{display:block;width:94px;height:36px;object-fit:contain;object-position:left center;flex:none}
+.okk-template-art{flex-basis:164px;height:164px!important;min-height:164px}
+.okk-template-copy{height:96px;min-height:96px}
+@media(max-width:760px){
+ .okk-app-icon{width:30px;height:30px}
+ .okk-wordmark{width:82px;height:32px}
+ .okk-template-art{flex-basis:116px;height:116px!important;min-height:116px}
+ .okk-template-copy{height:84px;min-height:84px}
+}
+@media(max-width:360px){
+ .okk-app-icon{width:27px;height:27px}
+ .okk-wordmark{width:74px;height:29px}
+}
