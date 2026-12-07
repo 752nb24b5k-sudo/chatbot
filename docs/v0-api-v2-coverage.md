@@ -10,7 +10,7 @@
 
 ## Current repository state
 
-- The application currently depends on AI SDK `5.0.0-beta.25`, `@ai-sdk/react` `2.0.0-beta.25`, Zod 3, Next.js 15.5.29 and React 19.
+- The application currently depends on AI SDK `5.0.0-beta.25`, `@ai-sdk/react` `2.0.0-beta.25`, Zod 3, Next.js 15.5.29 and React 19. The Groq provider pin was corrected from a non-existent `1.0.0-beta.6` to the published AI SDK 5 line `2.0.0-beta.6` so CI can resolve a fresh lockfile.
 - `lib/v0.server.ts` now uses the official `v0@4.0.3` SDK with explicit server-side `V0_API_KEY` authentication.
 - SDK-backed routes now cover chat creation, streaming messages, stream resume, and chat source files:
   - `POST /api/v0/chats` — create a chat.

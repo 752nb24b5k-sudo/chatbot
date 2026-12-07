@@ -38,8 +38,10 @@ jobs:
           corepack prepare pnpm@10.4.0 --activate
           pnpm --version
 
-      - name: Verify frozen install
-        run: pnpm install --no-frozen-lockfile
+      - name: Resolve dependencies and update pnpm lockfile
+        run: |
+          pnpm install --no-frozen-lockfile
+          pnpm install --frozen-lockfile
 
       - name: Typecheck and lint
         run: |
