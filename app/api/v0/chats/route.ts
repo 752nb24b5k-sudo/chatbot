@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   try {
     const result = await createV0Chat(payload.message);
     return Response.json(
-      { chatId: result.chat?.id ?? result.id ?? null },
+      { chatId: result.chat?.id ?? null },
       { status: 201 },
     );
   } catch {
