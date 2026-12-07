@@ -80,7 +80,7 @@ export function Chat() {
     <div className="okk-app">
       <header className="okk-header">
         <Link className="okk-brand" href="/" aria-label="OKK home" onClick={(event) => { event.preventDefault(); startNewChat(); }}>
-          <span className="okk-mark" aria-hidden="true"><span>O</span><i>K</i><b>K</b></span>
+          <span className="okk-brand-lockup"><img className="okk-app-icon" src="/okk-app-icon.svg" alt="" /><img className="okk-wordmark" src="/okk-wordmark.svg" alt="OKK Chat" /></span>
         </Link>
         <div className="okk-header-right">
           {hasConversation && <span className="okk-session-label"><span className="okk-live-dot" /> OKK WORKSPACE</span>}
