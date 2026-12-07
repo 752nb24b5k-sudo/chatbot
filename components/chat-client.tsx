@@ -1,162 +1,169 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useChat } from "@ai-sdk/react";
-import { useState } from "react";
+import {
+  Activity,
+  ArrowUp,
+  Code2,
+  Image as ImageIcon,
+  Mail,
+  Menu,
+  RotateCcw,
+  Shapes,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { Messages } from "./messages";
 import { modelID, models } from "@/lib/models";
 import { Footnote } from "./footnote";
-import { ArrowUpIcon, CheckedSquare, StopIcon, UncheckedSquare } from "./icons";
-import { Input } from "./input";
 
-const suggestions = [
-  { title: "Build something", detail: "Turn an idea into a practical implementation.", prompt: "Help me turn an idea into a clear implementation plan." },
-  { title: "Debug code", detail: "Trace a bug and identify the safest fix.", prompt: "Help me debug this issue. Start by identifying likely root causes." },
-  { title: "Explore an idea", detail: "Think through trade-offs and approaches.", prompt: "Help me explore this idea, including trade-offs and alternatives." },
-  { title: "Explain a concept", detail: "Get a clear, technical explanation.", prompt: "Explain a complex technical concept step by step." },
+const quickActions = [
+  { label: "Contact Form", icon: Mail, prompt: "Build a polished, responsive contact form with validation, success and error states." },
+  { label: "Image Editor", icon: ImageIcon, prompt: "Build a modern image editor interface with upload, crop, filters and export controls." },
+  { label: "Mini Game", icon: Shapes, prompt: "Create a fun, responsive mini game with clear controls, score tracking and a polished UI." },
+  { label: "Finance Calculator", icon: Activity, prompt: "Build a finance calculator with editable inputs, clear calculations and a responsive results view." },
 ];
 
-type WorkspacePanel = "chat" | "preview";
-type PreviewTab = "preview" | "code";
+const starterPrompts = [
+  { title: "Build a website", description: "Turn a rough idea into a responsive website.", prompt: "Build a responsive website for my idea. Start with a clean visual direction and a working first version." },
+  { title: "Create a dashboard", description: "Design a focused dashboard with useful data.", prompt: "Create a modern dashboard with a clear information hierarchy, responsive charts and useful empty states." },
+  { title: "Make a component", description: "Craft a reusable UI component.", prompt: "Create a reusable, accessible React component with thoughtful states and responsive styling." },
+];
 
 export function Chat() {
   const [input, setInput] = useState("");
   const [selectedModelId, setSelectedModelId] = useState<modelID>("sonnet-3.7");
   const [isReasoningEnabled, setIsReasoningEnabled] = useState(true);
-  const [activePanel, setActivePanel] = useState<WorkspacePanel>("chat");
-  const [previewTab, setPreviewTab] = useState<PreviewTab>("preview");
-  const { messages, sendMessage, status, stop } = useChat({
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [suggestionOffset, setSuggestionOffset] = useState(0);
+  const { messages, sendMessage, status, stop, setMessages } = useChat({
     id: "primary",
     onError: () => toast.error("Unable to complete the response. Please try again."),
   });
   const isGeneratingResponse = ["streaming", "submitted"].includes(status);
+  const hasConversation = messages.length > 0;
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   const submit = (value = input) => {
     const text = value.trim();
     if (!text || isGeneratingResponse) return;
     sendMessage({ text }, { body: { selectedModelId, isReasoningEnabled } });
     setInput("");
-    setActivePanel("chat");
+    setMenuOpen(false);
   };
 
+  const startNewChat = () => {
+    if (isGeneratingResponse) stop();
+    setMessages([]);
+    setInput("");
+    setMenuOpen(false);
+  };
+
+  const visiblePrompts = starterPrompts.map((_, index) => starterPrompts[(index + suggestionOffset) % starterPrompts.length]);
+
   return (
-    <div className="workspace-shell">
-      <header className="workspace-header">
-        <div className="workspace-brand">
-          <div className="brand-mark">v0</div>
-          <span className="brand-name">CHATBOT</span>
-          <span className="brand-divider">/</span>
-          <span className="brand-context">WORKSPACE</span>
-        </div>
-        <div className="header-center">
-          <span className="project-indicator" />
-          <span>Untitled project</span>
-          <span className="header-branch">STAGING</span>
-        </div>
-        <div className="header-actions">
-          <span className="connection-state"><span className="status-dot" /> Connected</span>
+    <div className="okk-app">
+      <header className="okk-header">
+        <a className="okk-brand" href="/" aria-label="OKK home" onClick={(event) => { event.preventDefault(); startNewChat(); }}>
+          <span className="okk-mark" aria-hidden="true"><span>O</span><i>K</i><b>K</b></span>
+        </a>
+        <div className="okk-header-right">
+          {hasConversation && <span className="okk-session-label"><span className="okk-live-dot" /> OKK WORKSPACE</span>}
+          <button className="okk-menu-trigger" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+            {menuOpen ? <X size={27} strokeWidth={1.8} /> : <Menu size={30} strokeWidth={1.8} />}
+          </button>
         </div>
       </header>
 
-      <div className="mobile-workspace-tabs" role="tablist" aria-label="Workspace panels">
-        <button type="button" role="tab" aria-selected={activePanel === "chat"} className={activePanel === "chat" ? "mobile-tab active" : "mobile-tab"} onClick={() => setActivePanel("chat")}>Chat</button>
-        <button type="button" role="tab" aria-selected={activePanel === "preview"} className={activePanel === "preview" ? "mobile-tab active" : "mobile-tab"} onClick={() => setActivePanel("preview")}>Preview</button>
-      </div>
+      {menuOpen && (
+        <div className="okk-menu-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setMenuOpen(false); }}>
+          <nav className="okk-menu-panel" aria-label="Main navigation">
+            <div className="okk-menu-top"><span>OKK MENU</span><button type="button" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={21} /></button></div>
+            <button type="button" className="okk-menu-item" onClick={startNewChat}><Sparkles size={18} /> New chat <span>↗</span></button>
+            <a className="okk-menu-item" href="#templates" onClick={() => setMenuOpen(false)}><Shapes size={18} /> Templates <span>↗</span></a>
+            <div className="okk-menu-note">A workspace to think, design and build with AI.</div>
+            <div className="okk-menu-version">OKK · AI BUILD WORKSPACE</div>
+          </nav>
+        </div>
+      )}
 
-      <main className="workspace-body">
-        <section className={activePanel === "chat" ? "chat-panel mobile-active" : "chat-panel"}>
-          <div className="panel-heading">
-            <div>
-              <div className="panel-eyebrow">CONVERSATION</div>
-              <div className="panel-title">Build with AI</div>
-            </div>
-            <span className="panel-count">{messages.length ? `${messages.length} messages` : "NEW CHAT"}</span>
-          </div>
-
-          {messages.length > 0 ? (
-            <Messages messages={messages} status={status} />
-          ) : (
-            <section className="welcome">
-              <div className="welcome-kicker"><span className="welcome-kicker-line" /> YOUR AI BUILD SPACE</div>
-              <h1 className="welcome-title">What are we<br /><span>building today?</span></h1>
-              <p className="welcome-copy">Describe an idea, ask a question, or bring a bug. We&apos;ll work through it together.</p>
-              <div className="prompt-grid">
-                {suggestions.map((item, index) => (
-                  <button key={item.title} type="button" className="prompt-card" onClick={() => submit(item.prompt)}>
-                    <span className="prompt-index">0{index + 1}</span>
-                    <span className="prompt-card-copy"><strong>{item.title}</strong><span>{item.detail}</span></span>
-                    <span className="prompt-arrow">↗</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <div className="composer-wrap">
-            <div className="composer">
-              <Input input={input} setInput={setInput} selectedModelId={selectedModelId} isGeneratingResponse={isGeneratingResponse} isReasoningEnabled={isReasoningEnabled} onSubmit={() => submit()} />
-              <div className="composer-tools">
-                <div className="tool-group">
-                  <button type="button" className="tool-button flex items-center gap-2" aria-pressed={isReasoningEnabled} disabled={selectedModelId !== "sonnet-3.7"} onClick={() => setIsReasoningEnabled((value) => !value)}>
-                    {isReasoningEnabled ? <CheckedSquare /> : <UncheckedSquare />}
-                    <span>Reasoning</span>
-                  </button>
-                  <select aria-label="Select model" className="model-select" value={selectedModelId} onChange={(event) => { const next = event.target.value as modelID; setSelectedModelId(next); if (next !== "sonnet-3.7") setIsReasoningEnabled(true); }}>
+      {!hasConversation ? (
+        <main className="okk-home">
+          <div className="okk-hero">
+            <div className="okk-plan-pill"><Sparkles size={19} strokeWidth={1.8} /><span>Your ideas, built with <strong>OKK AI</strong></span><span className="okk-pill-arrow">›</span></div>
+            <h1>What do you want to create?</h1>
+            <div className="okk-prompt-box">
+              <textarea
+                aria-label="Describe what you want to create"
+                placeholder="Ask OKK to build..."
+                value={input}
+                rows={3}
+                onChange={(event) => setInput(event.currentTarget.value)}
+                onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); submit(); } }}
+              />
+              <div className="okk-prompt-controls">
+                <div className="okk-prompt-options">
+                  <select aria-label="Select AI model" value={selectedModelId} onChange={(event) => { const next = event.target.value as modelID; setSelectedModelId(next); if (next !== "sonnet-3.7") setIsReasoningEnabled(true); }}>
                     {Object.entries(models).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
                   </select>
+                  <button type="button" className={isReasoningEnabled ? "okk-reasoning active" : "okk-reasoning"} aria-pressed={isReasoningEnabled} disabled={selectedModelId !== "sonnet-3.7"} onClick={() => setIsReasoningEnabled((value) => !value)}>Reasoning</button>
                 </div>
-                <button type="button" aria-label={isGeneratingResponse ? "Stop response" : "Send message"} className="send-button" disabled={!isGeneratingResponse && !input.trim()} onClick={() => isGeneratingResponse ? stop() : submit()}>
-                  {isGeneratingResponse ? <StopIcon /> : <ArrowUpIcon />}
-                </button>
+                <button className="okk-send" type="button" aria-label="Send prompt" disabled={!input.trim()} onClick={() => submit()}><ArrowUp size={24} strokeWidth={2} /></button>
               </div>
             </div>
-            <div className="composer-hint">AI CAN MAKE MISTAKES · REVIEW GENERATED CODE BEFORE USE</div>
+            <div className="okk-quick-actions">
+              {quickActions.map(({ label, icon: Icon, prompt }) => (
+                <button key={label} type="button" className="okk-chip" onClick={() => submit(prompt)}><Icon size={21} strokeWidth={1.8} /><span>{label}</span></button>
+              ))}
+              <button type="button" className="okk-refresh" aria-label="Refresh suggestions" onClick={() => setSuggestionOffset((value) => (value + 1) % starterPrompts.length)}><RotateCcw size={21} /></button>
+            </div>
+          </div>
+
+          <section className="okk-templates" id="templates">
+            <div className="okk-section-heading"><div><span className="okk-section-kicker">GET STARTED</span><h2>Start with a template</h2></div><span className="okk-section-count">01 — 03</span></div>
+            <div className="okk-template-grid">
+              {visiblePrompts.map((item, index) => (
+                <button key={item.title} type="button" className="okk-template-card" onClick={() => submit(item.prompt)}>
+                  <div className="okk-template-art">
+                    <div className="okk-art-window"><div className="okk-art-top"><span>OKK / {index + 1}</span><span>•••</span></div><div className="okk-art-layout"><div className="okk-art-sidebar"><i /><i /><i /><i /></div><div className="okk-art-main"><b /><i /><i /><div className="okk-art-blocks"><span /><span /><span /></div></div></div></div>
+                    <span className="okk-template-open">↗</span>
+                  </div>
+                  <div className="okk-template-copy"><span className="okk-template-number">0{index + 1}</span><span><strong>{item.title}</strong><small>{item.description}</small></span></div>
+                </button>
+              ))}
+            </div>
+          </section>
+          <footer className="okk-home-footer"><span>OKK — BUILD THE WEB. MAKE IT BETTER.</span><span>AI CAN MAKE MISTAKES · REVIEW OUTPUT BEFORE USE</span></footer>
+        </main>
+      ) : (
+        <main className="okk-conversation">
+          <div className="okk-conversation-heading"><span>YOUR WORKSPACE</span><button type="button" onClick={startNewChat}>＋ New chat</button></div>
+          <Messages messages={messages} status={status} />
+          <div className="okk-chat-composer-wrap">
+            <div className="okk-prompt-box okk-chat-prompt">
+              <textarea aria-label="Message OKK" placeholder="Continue building with OKK..." value={input} rows={2} onChange={(event) => setInput(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); submit(); } }} />
+              <div className="okk-prompt-controls"><div className="okk-prompt-options"><select aria-label="Select AI model" value={selectedModelId} onChange={(event) => setSelectedModelId(event.target.value as modelID)}>{Object.entries(models).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></div><button className="okk-send" type="button" aria-label={isGeneratingResponse ? "Stop response" : "Send message"} disabled={!isGeneratingResponse && !input.trim()} onClick={() => isGeneratingResponse ? stop() : submit()}>{isGeneratingResponse ? <span>Ⅱ</span> : <ArrowUp size={22} />}</button></div>
+            </div>
+            <div className="okk-composer-caption">OKK AI · REVIEW GENERATED CODE BEFORE USE</div>
             <div className="hidden"><Footnote /></div>
           </div>
-        </section>
-
-        <section className={activePanel === "preview" ? "preview-panel mobile-active" : "preview-panel"}>
-          <div className="preview-toolbar">
-            <div className="preview-tabs" role="tablist" aria-label="Preview mode">
-              <button type="button" role="tab" aria-selected={previewTab === "preview"} className={previewTab === "preview" ? "preview-tab active" : "preview-tab"} onClick={() => setPreviewTab("preview")}>
-                <span className="tab-icon">◫</span> Preview
-              </button>
-              <button type="button" role="tab" aria-selected={previewTab === "code"} className={previewTab === "code" ? "preview-tab active" : "preview-tab"} onClick={() => setPreviewTab("code")}>
-                <span className="tab-icon">{"</>"}</span> Code
-              </button>
-            </div>
-            <div className="preview-toolbar-actions">
-              <span className="preview-state"><span className="status-dot muted" /> Waiting for output</span>
-            </div>
-          </div>
-
-          {previewTab === "preview" ? (
-            <div className="preview-canvas">
-              <div className="browser-frame">
-                <div className="browser-chrome">
-                  <div className="browser-dots"><i /><i /><i /></div>
-                  <div className="browser-address">Preview will appear here</div>
-                  <span className="browser-menu">···</span>
-                </div>
-                <div className="preview-empty">
-                  <div className="preview-empty-mark">✳</div>
-                  <h2>Your preview starts here</h2>
-                  <p>Send a prompt to begin. When a live preview URL is available, it can be connected to this workspace.</p>
-                  <span className="preview-empty-caption">LIVE PREVIEW · NOT CONNECTED</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="code-empty">
-              <div className="code-empty-icon">{"</>"}</div>
-              <h2>Code workspace</h2>
-              <p>Generated file browsing is not connected to this chat API yet. Your existing chat and streaming endpoints remain unchanged.</p>
-              <span className="preview-empty-caption">SOURCE VIEW · AWAITING FILE INTEGRATION</span>
-            </div>
-          )}
-          <div className="preview-footer"><span>CHATBOT WORKSPACE</span><span>PREVIEW ENVIRONMENT</span></div>
-        </section>
-      </main>
+        </main>
+      )}
     </div>
   );
 }
